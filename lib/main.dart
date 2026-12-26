@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'theme/app_theme.dart';
+
 import 'pages/splash_screen.dart';
 
 void main() {
@@ -14,12 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'CommunityVoice',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.grey,
-          dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
-        ),
-      ),
+      theme: AppTheme.light,
       home: SplashScreen(),
     );
   }
