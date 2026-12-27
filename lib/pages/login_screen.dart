@@ -1,116 +1,129 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
 import 'dashboard_screen.dart';
 import 'signup_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
 
-            children: [
-              SizedBox(height: 10),
-              Center(
-                child: Text(
-                  'COMMUNITYVOICE',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
+              children: [
+                SizedBox(height: 10),
+                Center(
+                  child: Text(
+                    'COMMUNITYVOICE',
+                    style: TextStyle(
+                      color: AppColors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 60),
-              Center(
-                child: Text(
-                  'Welcome Back',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                SizedBox(height: 60),
+                Center(
+                  child: Text('Welcome Back', style: AppTextStyles.headline),
                 ),
-              ),
-              Center(child: Text('Sign in to report the issues')),
-              SizedBox(height: 20),
+                Center(child: Text('Sign in to report the issues')),
+                SizedBox(height: 20),
 
-              Text(
-                'Email or Mobile No',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 5),
-              TextField(
-                decoration: InputDecoration(
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              SizedBox(height: 20),
-
-              Row(
-                children: [
-                  Text(
-                    'Password',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  Spacer(),
-                  Text(
-                    'Forgot password?',
-                    style: TextStyle(color: Colors.black),
-                  ),
-                ],
-              ),
-              SizedBox(height: 5),
-              TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(),
-                  suffixIcon: Icon(Icons.remove_red_eye_outlined),
-                ),
-              ),
-              SizedBox(height: 20),
-
-              SizedBox(
-                width: double.infinity,
-                height: 45,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => DashboardScreen(),
-                      ),
-                    );
+                Text('Email or Mobile No', style: AppTextStyles.fieldLabel),
+                SizedBox(height: 5),
+                TextFormField(
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (value) {
+                    final v = value?.trim() ?? '';
+                    if (v.isEmpty) {
+                      return 'Please enter your email or mobile number';
+                    }
+                    final isPhone = RegExp(r'^\+?[0-9]+$').hasMatch(v);
+                    if (!isPhone && !v.contains('@')) {
+                      return 'Email must contain @';
+                    }
+                    return null;
                   },
-                  child: Text('Log In'),
                 ),
-              ),
-              SizedBox(height: 10),
+                SizedBox(height: 20),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Don't have an account?"),
-                  TextButton(
+                Row(
+                  children: [
+                    Text('Password', style: AppTextStyles.fieldLabel),
+                    Spacer(),
+                    Text(
+                      'Forgot password?',
+                      style: TextStyle(color: AppColors.black),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 5),
+                TextFormField(
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    suffixIcon: Icon(Icons.remove_red_eye_outlined),
+                  ),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter your password';
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(height: 20),
+
+                SizedBox(
+                  width: double.infinity,
+                  height: 45,
+                  child: ElevatedButton(
                     onPressed: () {
-                      Navigator.push(
+                      if (!_formKey.currentState!.validate()) return;
+                      Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => SignupScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => DashboardScreen(),
+                        ),
                       );
                     },
-                    child: Text('Sign Up'),
+                    child: Text('Log In'),
                   ),
-                ],
-              ),
-            ],
+                ),
+                SizedBox(height: 10),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("Don't have an account?"),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SignupScreen(),
+                          ),
+                        );
+                      },
+                      child: Text('Sign Up'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
